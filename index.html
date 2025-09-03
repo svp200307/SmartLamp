@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Steppa Lamp</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#222222">
+  <style>
+    body{font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial; margin:18px; background:#111; color:#eee}
+    .card{background:#1b1b1b; padding:14px; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,.35)}
+    .row{margin:12px 0}
+    input,button{font-size:16px}
+    input[type=text]{width:100%; box-sizing:border-box; padding:10px; border-radius:10px; border:1px solid #333; background:#0f0f0f; color:#eee}
+    button{padding:10px 16px; border:0; border-radius:10px; background:#2e7d32; color:#fff; cursor:pointer}
+    button.secondary{background:#424242}
+    button.warn{background:#c62828}
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .range-wrap{display:flex; align-items:center; gap:10px}
+    input[type=range]{width:100%}
+    .muted{color:#aaa; font-size:13px}
+    .state{font-weight:700}
+    .ok{color:#8bc34a}
+    .bad{color:#ef5350}
+    a{color:#90caf9}
+    footer{margin-top:20px; color:#888; font-size:12px; text-align:center}
+  </style>
+</head>
+<body>
+  <h2>Steppa Lamp</h2>
+
+  <div class="card">
+    <div class="row">
+      <label for="host">Адрес устройства (IP или .local):</label>
+      <input id="host" type="text" placeholder="например: 192.168.0.215 или steppa-XXXXXX.local">
+    </div>
+    <div class="grid">
+      <button id="save">Сохранить</button>
+      <button id="test" class="secondary">Проверить</button>
+    </div>
+    <div class="row muted">Совет: открой из браузера на телефоне и добавь «На главный экран», чтобы стало как приложение.</div>
+    <div class="row">Статус: <span id="status" class="state">—</span></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="grid">
+      <button id="onBtn">Включить</button>
+      <button id="offBtn" class="warn">Выключить</button>
+    </div>
+    <div class="row range-wrap">
+      <span>Яркость</span>
+      <input id="br" type="range" min="0" max="255" value="180">
+      <span id="bval">180</span>
+      <button id="setBr" class="secondary">ОК</button>
+    </div>
+    <div class="row">
+      <button id="night" class="secondary">Ночной режим</button>
+    </div>
+    <div class="row muted">Текущее: <span id="cur">—</span></div>
+  </div>
+
+  <footer>HTTP API: /api/state, /api/on, /api/off, /api/night, /api/brightness?b=0..255</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
